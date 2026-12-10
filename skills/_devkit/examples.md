@@ -52,7 +52,7 @@ Return only this. No intermediate output, no raw file contents unless explicitly
 <<Style block — verbatim from dispatch.md §2>>
 ```
 
-The dispatch is logged by `pre-agent-clog.sh`. If the subagent then makes a change with logic or risk, run `/pr-review` on it before the learn step.
+The dispatch is logged by `pre-agent-clog.sh`. If the subagent then changes files, read the diff and run `/pr-review` on it unless it is skippable (SHARED.md §3), before the learn step.
 
 ---
 
