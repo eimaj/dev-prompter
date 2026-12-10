@@ -28,13 +28,12 @@ Draft the 4-part prompt (per SHARED.md §2 — for inline the Model part is info
 - No `Agent()` dispatch.
 - No new herdr pane.
 - Claude applies edits, runs commands, and produces output here in the main context.
-- Log each changed file with `clog CODE` (SHARED.md §5).
 
 ---
 
 ## Step 3: review — `/pr-review` the change
 
-Once the change exists, run the `/pr-review` skill on the working diff — an advisory, multi-lens review (never posts, never blocks). Surface its findings; don't act on them silently. `/pr-review` needs a git diff target: when the changed files are not inside a git work tree (`git rev-parse --is-inside-work-tree` fails in the changed files' directory), skip it, say so in one line, and re-read the changed files yourself instead.
+When the finished change carries logic or risk (SHARED.md §3), run the `/pr-review` skill on the working diff once; for a trivial or docs-only change, re-read the diff yourself and say the review was skipped. `/pr-review` is advisory and multi-lens; it never posts and never blocks. Surface its findings; don't act on them silently. `/pr-review` needs a git diff target: when the changed files are not inside a git work tree (`git rev-parse --is-inside-work-tree` fails in the changed files' directory), skip it, say so in one line, and re-read the changed files yourself instead.
 
 ---
 

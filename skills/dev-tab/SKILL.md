@@ -63,7 +63,7 @@ Draft the 4-part prompt (per SHARED.md §2) wrapped in the dispatch.md blocks, a
 
 ## Step 3: review — `/pr-review` the change
 
-Once the pane's change exists, run the `/pr-review` skill on it — an advisory, multi-lens review (never posts, never blocks). Surface its findings.
+When the pane's finished change carries logic or risk (SHARED.md §3), run the `/pr-review` skill on it once — an advisory, multi-lens review (never posts, never blocks) — and surface its findings. For a trivial or docs-only change, re-read the diff yourself and say the review was skipped.
 
 ---
 

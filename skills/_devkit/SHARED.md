@@ -73,7 +73,7 @@ The exact return format. Wording differs by surface:
 `/dev`, `/dev-tab`, and `/dev-sa` all run **write → review → learn**. The **write** step is the surface-specific work (inline / in-subagent / in-pane); the other steps are shared.
 
 - **write** — do the work on the chosen surface (inline, in the subagent, or in the new pane).
-- **review** — dispatch the `/pr-review` skill on the resulting change: an advisory, multi-lens review that never posts and never blocks. Run it once the change exists — inline for `/dev`, after the subagent returns for `/dev-sa`, in or after the pane for `/dev-tab`.
+- **review** — when the finished change carries logic or risk (a behavior change, hooks or other agent-facing files, auth, input handling, external calls), run the `/pr-review` skill on it once: an advisory, multi-lens review that never posts and never blocks. Run it on the finished work, not after every iteration: inline for `/dev`, after the subagent returns for `/dev-sa`, in or after the pane for `/dev-tab`. For a trivial or docs-only change, re-read the diff yourself instead and say in one line that the review was skipped and why.
 - **learn** — `clog` a LEARNING (agent meta-feedback: a prompt gap, a corrected assumption, a reusable delegation tactic) or LESSON (a reusable concept) capturing what was surprising or worth keeping. **All three skills do this.**
 
 ---
@@ -91,9 +91,8 @@ Otherwise, **proceed.** There is no blanket "show the assembled prompt and wait 
 
 ## 5. Logging
 
-Each SKILL.md gives its own dispatch and completion `clog ACTION` lines. The shared shapes:
+Hooks already log file edits (`CODE`) and Agent dispatches (`ACTION`), including a subagent's edits; don't repeat them by hand. Log what no hook sees:
 
-- A file changed (inline, or the subagent/pane edited it): `clog CODE "<what changed in <file>>"`
 - Failure or timeout — never leave it silent: `clog FOLLOWUP "<skill>: '<task>' FAILED — <symptom>; retry with <narrower scope>"`
 - The learn step (all skills), when the run surfaced something reusable:
 
