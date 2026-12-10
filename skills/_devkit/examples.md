@@ -23,7 +23,7 @@ Rename all occurrences of `trackEvent` to `logEvent` in analytics.ts.
 Update the export and all internal call sites in the same file.
 ```
 
-Execution: Claude applies the edit inline (no Agent dispatch), then **reviews** via `/pr-review` on the working diff, then **learns** (clog if anything was surprising).
+Execution: Claude applies the edit inline (no Agent dispatch), then **reviews** via `/pr-review` on the working diff (a code change is never skippable), then **learns** (clog if anything was surprising).
 
 ---
 
@@ -52,7 +52,7 @@ Return only this. No intermediate output, no raw file contents unless explicitly
 <<Style block — verbatim from dispatch.md §2>>
 ```
 
-Clog: `ACTION "dev-sa: dispatching 'find trackEverflowConversion call sites' to Explore subagent"`. If the subagent then edits code, run `/pr-review` on the change before the learn step.
+The dispatch is logged by `pre-agent-clog.sh`. If the subagent then changes files, read the diff and run `/pr-review` on it unless it is skippable (SHARED.md §3), before the learn step.
 
 ---
 
