@@ -13,6 +13,7 @@ description: Delegate the current ask to a one-shot subagent to protect the pare
 **Do NOT use when:**
 - The task requires real-time iteration with the user, or when the parent session must act on each step before the next can proceed → use `/dev` instead.
 - The user wants to drive an interactive step-by-step session in a new pane → use `/dev-tab` instead.
+- The work needs main-session-only tools (MCP calls) or per-step user approvals, as `pa-eow` does: a subagent cannot make those calls, so run it in this session and dispatch only its independent review or research parts as plain Agent calls.
 
 ---
 
@@ -55,6 +56,10 @@ Draft the 4-part prompt (per SHARED.md §2 — the Model part is the Agent `mode
 
    Brief-writing tactics:
    - To fix every occurrence of something, name the pattern ("every measurement count"), not a list of lines; a line list left three occurrences unfixed.
+   - To scope a fix to a leak or a removal, have the subagent grep the variable across the whole call chain; a ticket that names one site can miss a second.
+   - Verify the shape of the target (for example a project's issue count) before writing a per-item brief.
+   - Name any test that greps skill prose for literals as in scope when a rename changes that wording; otherwise updating it reads as test tampering.
+   - Never tell the subagent to work around a hook (for example trash and rewrite a file to avoid the Write-on-existing guard); the auto-mode classifier denies it. Write the result to a new path instead.
    - To review a PR ref, fetch the PR ref alone or use the `gh` `headRefOid`; `git fetch origin main pull/N/head` leaves `FETCH_HEAD` on main.
 
 3. **Present the result:** one or two sentences of framing, then the conclusion. Do not relay the subagent's full output verbatim if it is long — extract the relevant parts and summarize the rest.
@@ -69,7 +74,9 @@ Draft the 4-part prompt (per SHARED.md §2 — the Model part is the Agent `mode
 
 If the subagent changed files, read their diff, then run the `/pr-review` skill on it once — an advisory, multi-lens review (never posts, never blocks) — unless the diff is skippable under SHARED.md §3; when you skip, re-read the diff yourself and say why in one line. Never judge skippable from the subagent's summary. Run it in this session, not inside the delegated subagent: a subagent told to invoke /pr-review ran no lens sub-agents and skipped the repo rules. If a reviewer must be delegated, the brief has to say it must run the lens sub-agents and load the named rule files, and report if it could not.
 
-Surface its findings. (Pure read/research runs with no change to review skip straight to learn.)
+Surface its findings. A pure read or research run that changed no files skips straight to learn.
+
+**Typed `/dev-sa /pr-review <target>`:** the user asked for a review, so it always runs; the skippable check does not apply. Skip Step 2 (no wrapper subagent) and run `/pr-review` on the named target (a PR, a branch pair, or the working diff) in this session; `/pr-review` dispatches its own lenses. With no target named, use `/pr-review`'s own target resolution.
 
 ---
 
