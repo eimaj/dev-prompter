@@ -52,7 +52,7 @@ Return only this. No intermediate output, no raw file contents unless explicitly
 <<Style block — verbatim from dispatch.md §2>>
 ```
 
-Clog: `ACTION "dev-sa: dispatching 'find trackEverflowConversion call sites' to Explore subagent"`. If the subagent then edits code, run `/pr-review` on the change before the learn step.
+The dispatch is logged by `pre-agent-clog.sh`. If the subagent then makes a change with logic or risk, run `/pr-review` on it before the learn step.
 
 ---
 
