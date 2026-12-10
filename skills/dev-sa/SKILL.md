@@ -1,6 +1,6 @@
 ---
 name: dev-sa
-description: Delegate the current ask to a one-shot subagent to protect the parent session from token-heavy work. Use when the task involves broad file reads, grep scans, log analysis, or multi-step research. One-shot — no Writer/Reviewer cycles. Cycle — write in the subagent, then review the change via /pr-review, then learn (clog). Asks only on real gaps.
+description: Delegate the current ask to a one-shot subagent to protect the parent session from token-heavy work. Use when the task involves broad file reads, grep scans, log analysis, or multi-step research. One-shot — no Writer/Reviewer cycles. Cycle — write in the subagent, then review the finished change via /pr-review unless it is skippable, then learn (clog). Asks only on real gaps.
 ---
 
 # Dev Subagent Delegation (`/dev-sa`)
@@ -39,7 +39,7 @@ Draft the 4-part prompt (per SHARED.md §2 — the Model part is the Agent `mode
 
    A `/pm-start` project link needs no step here: a subagent runs under this session's id, so conductor files its writes and `clog` tags under the same project. Never tell the subagent to run `/pm-link`.
 
-2. **Dispatch** (`pre-agent-clog.sh` logs the dispatch from its `description`, so write a meaningful one):
+2. **Dispatch.** `description` is required: `pre-agent-clog.sh` logs the dispatch from it and logs nothing when it is empty (SHARED.md §5).
 
    ```
    Agent({
@@ -59,7 +59,7 @@ Draft the 4-part prompt (per SHARED.md §2 — the Model part is the Agent `mode
 
 3. **Present the result:** one or two sentences of framing, then the conclusion. Do not relay the subagent's full output verbatim if it is long — extract the relevant parts and summarize the rest.
 
-4. **Log the outcome** when it is worth keeping, since no hook sees it: `clog ACTION "dev-sa: '<task>' — <what the subagent found>"`, or `clog FOLLOWUP` on failure or timeout (SHARED.md §5). The subagent's file edits are already logged by `post-write-clog.sh`.
+4. **Log the outcome**, since no hook sees it. On failure or timeout, always `clog FOLLOWUP` (SHARED.md §5). On success, `clog ACTION "dev-sa: '<task>' — <what the subagent found>"` when the finding is worth keeping; skip it when the result is already in a file or commit. The subagent's Write/Edit changes are already logged by `post-write-clog.sh`.
 
 > **Routing gate:** if the ask needs multiple phases (write → review → retro), will produce tracked artifacts, or involves iterative cycles, `/dev-sa` is the wrong tool: it is for one-shot delegation. Split the work into one-shot tasks, or run it in this session with `/dev`.
 
@@ -67,7 +67,7 @@ Draft the 4-part prompt (per SHARED.md §2 — the Model part is the Agent `mode
 
 ## Step 3: review — `/pr-review` the change
 
-If the subagent's change carries logic or risk (SHARED.md §3), run the `/pr-review` skill on it once it returns — an advisory, multi-lens review (never posts, never blocks); for a trivial or docs-only change, re-read the diff yourself and say the review was skipped. Run it in this session, not inside the delegated subagent: a subagent told to invoke /pr-review ran no lens sub-agents and skipped the repo rules. If a reviewer must be delegated, the brief has to say it must run the lens sub-agents and load the named rule files, and report if it could not.
+If the subagent changed files, read their diff, then run the `/pr-review` skill on it once — an advisory, multi-lens review (never posts, never blocks) — unless the diff is skippable under SHARED.md §3; when you skip, re-read the diff yourself and say why in one line. Never judge skippable from the subagent's summary. Run it in this session, not inside the delegated subagent: a subagent told to invoke /pr-review ran no lens sub-agents and skipped the repo rules. If a reviewer must be delegated, the brief has to say it must run the lens sub-agents and load the named rule files, and report if it could not.
 
 Surface its findings. (Pure read/research runs with no change to review skip straight to learn.)
 

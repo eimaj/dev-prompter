@@ -60,7 +60,7 @@ When a subagent's or pane's work is itself log-worthy, put this after the Delive
 Log every meaningful step with `clog <TYPE> "<summary>" --agent <persona-slug>`:
 - DECISION — each choice + why       - LEARNING — anything surprising / a wrong assumption / a gap
 - FOLLOWUP — anything left undone, blocked, or needing a retry
-- ACTION — only state changes no hook sees (MCP mutations); hooks already log file edits and commits
+- ACTION / CODE — only what no hook sees (SHARED.md §5): Bash-made file changes, CLI or MCP mutations, deletions
 Every LEARNING needs `--kpi <effective|prompt_gap|failure>` — without it the entry is
 invisible to the retro loop that reads these. `--family <name>` too when you know it.
 Do NOT batch. In your final return, add a one-line note of what you clogged.

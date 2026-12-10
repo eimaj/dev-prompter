@@ -21,7 +21,8 @@ Scripts first, AI second. The fixed steps are scripts: `skills/_devkit/persona` 
 
 Every skill runs the same cycle: write, review, learn.
 
-- Review passes the change through `/pr-review`, an advisory multi-lens review (Saboteur, New Hire, Security Auditor, Test-coverage, Simplify) that never posts and never blocks.
+- Review passes the finished change through `/pr-review`, an advisory multi-lens review (Saboteur, New Hire, Security Auditor, Test-coverage, Simplify) that never posts and never blocks. It is skipped only when no changed file is one an agent loads, or the change is mechanical; skill, prompt, and config edits are always reviewed (`skills/_devkit/SHARED.md` §3).
+- File edits, Agent dispatches, and commits are logged by the hooks from [clog](https://github.com/eimaj/clog), which these skills expect to be installed.
 - Learn logs a `clog` LEARNING or LESSON entry for anything surprising or reusable.
 
 Claude Code picks a skill from its frontmatter description. The table is for you and is not loaded at run time.
@@ -52,7 +53,7 @@ To scope the skills to one repo, copy the same directories into `<project>/.clau
 /dev-sa find every caller of parseConfig in this repo
 ```
 
-`/dev-sa` dispatches a subagent (persona Codebase Explorer, model sonnet), returns the result, runs `/pr-review` if files changed, then logs a LEARNING if anything is worth keeping.
+`/dev-sa` dispatches a subagent (persona Codebase Explorer, model sonnet), returns the result, runs `/pr-review` on any change that is not skippable, then logs a LEARNING if anything is worth keeping.
 
 ## The prompt contract
 

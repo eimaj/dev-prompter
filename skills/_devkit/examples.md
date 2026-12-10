@@ -23,7 +23,7 @@ Rename all occurrences of `trackEvent` to `logEvent` in analytics.ts.
 Update the export and all internal call sites in the same file.
 ```
 
-Execution: Claude applies the edit inline (no Agent dispatch), then **reviews** via `/pr-review` on the working diff, then **learns** (clog if anything was surprising).
+Execution: Claude applies the edit inline (no Agent dispatch), then **reviews** via `/pr-review` on the working diff (a code change is never skippable), then **learns** (clog if anything was surprising).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: dev-tab
-description: Open a new interactive Claude Code session in a separate herdr pane. Use when the user wants supervised, step-by-step, or long-running work in a dedicated pane. Requires running inside herdr (HERDR_ENV=1). Cycle — write in the pane, then review the change via /pr-review, then learn (clog). Asks only on real gaps.
+description: Open a new interactive Claude Code session in a separate herdr pane. Use when the user wants supervised, step-by-step, or long-running work in a dedicated pane. Requires running inside herdr (HERDR_ENV=1). Cycle — write in the pane, then review the finished change via /pr-review unless it is skippable, then learn (clog). Asks only on real gaps.
 ---
 
 # Dev Tab (`/dev-tab`)
@@ -63,7 +63,7 @@ Draft the 4-part prompt (per SHARED.md §2) wrapped in the dispatch.md blocks, a
 
 ## Step 3: review — `/pr-review` the change
 
-When the pane's finished change carries logic or risk (SHARED.md §3), run the `/pr-review` skill on it once — an advisory, multi-lens review (never posts, never blocks) — and surface its findings. For a trivial or docs-only change, re-read the diff yourself and say the review was skipped.
+Once the pane's change is finished, read its diff and run the `/pr-review` skill on it once — an advisory, multi-lens review (never posts, never blocks) — and surface its findings, unless the diff is skippable under SHARED.md §3; when you skip, re-read the diff yourself and say why in one line.
 
 ---
 

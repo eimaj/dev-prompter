@@ -1,6 +1,6 @@
 ---
 name: dev
-description: Run a dev task directly in the current session. Use when the task is small, fast, and needs real-time iteration. No subagent dispatch, no new tab. Cycle — write inline, then review the change via /pr-review, then learn (clog). Asks only on real gaps.
+description: Run a dev task directly in the current session. Use when the task is small, fast, and needs real-time iteration. No subagent dispatch, no new tab. Cycle — write inline, then review the finished change via /pr-review unless it is skippable, then learn (clog). Asks only on real gaps.
 ---
 
 # Dev — Inline Execution (`/dev`)
@@ -33,7 +33,7 @@ Draft the 4-part prompt (per SHARED.md §2 — for inline the Model part is info
 
 ## Step 3: review — `/pr-review` the change
 
-When the finished change carries logic or risk (SHARED.md §3), run the `/pr-review` skill on the working diff once; for a trivial or docs-only change, re-read the diff yourself and say the review was skipped. `/pr-review` is advisory and multi-lens; it never posts and never blocks. Surface its findings; don't act on them silently. `/pr-review` needs a git diff target: when the changed files are not inside a git work tree (`git rev-parse --is-inside-work-tree` fails in the changed files' directory), skip it, say so in one line, and re-read the changed files yourself instead.
+Run the `/pr-review` skill once on the finished working diff, unless the diff is skippable under SHARED.md §3; when you skip, re-read the diff yourself and say why in one line. `/pr-review` is advisory and multi-lens; it never posts and never blocks. Surface its findings; don't act on them silently. `/pr-review` needs a git diff target: when the changed files are not inside a git work tree (`git rev-parse --is-inside-work-tree` fails in the changed files' directory), skip it, say so in one line, and re-read the changed files yourself instead.
 
 ---
 
