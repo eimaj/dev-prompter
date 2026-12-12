@@ -55,9 +55,10 @@ a branch pair, a PR number, or a repo path.
 
 Pick the target from context, in priority order:
 
-1. **Branch pair given** ("review X vs Y") → diff the two branches.
-2. **A PR is checked out** (e.g. after `pull-pr`) → diff the head against its base.
-3. **Otherwise** → review the working diff (uncommitted + committed-ahead-of-base changes).
+1. **Files named by the caller** (for example `/dev` passing the files it changed, when the tree also holds unrelated dirty or untracked files) → review only those files, whole, as untracked files are reviewed below.
+2. **Branch pair given** ("review X vs Y") → diff the two branches.
+3. **A PR is checked out** (e.g. after `pull-pr`) → diff the head against its base.
+4. **Otherwise** → review the working diff (uncommitted + committed-ahead-of-base changes).
 
 Gather the changed-file list and the diff via `git` (fetch the base first when comparing remotes). When fetching a PR head, take its SHA from `gh pr view <n> --json headRefOid`, not `FETCH_HEAD`: fetching two refs leaves `FETCH_HEAD` on the first one (the base).
 The command depends on the target — three-dot `<base>...<head>` compares commits only, so it cannot
@@ -86,7 +87,7 @@ Untracked files have no diff; every line in them is new, so a lens reads them wh
 
 A diff-only review cannot see an unimplemented or falsified requirement, so resolve **the ask** too.
 Find the issue key, in priority order: the PR title/body, the branch name (e.g.
-`jamieallen/ads-886-…` → `ADS-886`), or the user naming it. Then fetch the issue and extract its
+`ads-886-…` → `ADS-886`), or the user naming it. Then fetch the issue and extract its
 **acceptance criteria verbatim** — via the tracker's MCP tools (e.g. `get_issue`) or `gh` for a
 GitHub issue. Read its comments too when they amend the ACs; a later comment can supersede the
 description.
