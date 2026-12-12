@@ -33,7 +33,7 @@ Draft the 4-part prompt (per SHARED.md §2 — for inline the Model part is info
 
 ## Step 3: review — `/pr-review` the change
 
-Run the `/pr-review` skill once on the finished working diff, unless the diff is skippable under SHARED.md §3; when you skip, re-read the diff yourself and say why in one line. `/pr-review` is advisory and multi-lens; it never posts and never blocks. Surface its findings; don't act on them silently. `/pr-review` needs a git diff target: when the changed files are not inside a git work tree (`git rev-parse --is-inside-work-tree` fails in the changed files' directory), skip it, say so in one line, and re-read the changed files yourself instead.
+Run the `/pr-review` skill once on the finished working diff, unless the diff is skippable under SHARED.md §3; when you skip, re-read the diff yourself and say why in one line. `/pr-review` is advisory and multi-lens; it never posts and never blocks. Surface its findings; don't act on them silently. `/pr-review` needs a git diff target: when the changed files are not inside a git work tree (`git rev-parse --is-inside-work-tree` fails in the changed files' directory), skip it and say so in one line. When the tree is a git work tree but holds unrelated dirty or untracked files, pass `/pr-review` the list of files you changed as its target. When there is no git target and the files are agent-facing or behavioral (new scripts, skills, prompts), dispatch an independent static-review subagent given the file paths, not your conclusions; re-read the files yourself only when they are not.
 
 ---
 
