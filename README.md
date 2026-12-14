@@ -9,7 +9,7 @@ For Claude Code users who delegate dev work and want every delegation to follow 
 
 ## What it does
 
-Three skills share one base, `skills/_devkit/SHARED.md`, so persona selection, the prompt contract, the review and learn cycle, and logging stay the same on every surface.
+Four skills: three dev skills that share one base, `skills/_devkit/SHARED.md`, so persona selection, the prompt contract, the review and learn cycle, and logging stay the same on every surface, plus `/pr-review`, the review step all three call.
 
 Scripts first, AI second. The fixed steps are scripts: `skills/_devkit/persona` finds and records personas, and `skills/dev-tab/herdr-tab` opens the pane. The skills call those scripts instead of having the model read the persona catalog or build the pane command on every run, so those steps cost no tokens.
 
@@ -18,6 +18,7 @@ Scripts first, AI second. The fixed steps are scripts: `skills/_devkit/persona` 
 | `/dev` | Current session | The task is small and fast, and needs real-time iteration. |
 | `/dev-sa` | One-shot subagent | The task is token-heavy (broad file reads, grep scans, log analysis, multi-step research) and would bloat this session. |
 | `/dev-tab` | New herdr pane (interactive session) | The work is supervised, step-by-step, or long-running. |
+| `/pr-review` | Calling session, one subagent per lens | You want a deep advisory review of a diff, branch pair, or PR. The three skills above also call it on finished work. |
 
 Every skill runs the same cycle: write, review, learn.
 
@@ -55,6 +56,12 @@ To scope the skills to one repo, copy the same directories into `<project>/.clau
 
 `/dev-sa` dispatches a subagent (persona Codebase Explorer, model sonnet), returns the result, runs `/pr-review` on any change that is not skippable, then logs a LEARNING if anything is worth keeping.
 
+```text
+/dev-sa /pr-review 123
+```
+
+A typed `/dev-sa /pr-review <target>` skips the subagent and runs `/pr-review` on the target in the calling session. It always runs, even on a change the skippable rule would pass over.
+
 ## The prompt contract
 
 Every prompt the skills produce has four parts, in order:
@@ -81,6 +88,9 @@ Every prompt sent to a subagent or pane carries blocks from `skills/_devkit/disp
 | `--bypass` | `herdr-tab` | Adds `--dangerously-skip-permissions`. Off by default, so the pane prompts for permissions. |
 | `--pm <root\|slug>` | `herdr-tab` | Links the new session to a conductor `/pm-start` project. By default it inherits the calling session's link. |
 | `--no-pm` | `herdr-tab` | Skips the project link. |
+| `--model <name>` | `herdr-tab` | Pins the new session's model, for example `--model opus`. |
+| `--pane <id>` | `herdr-tab` | Splits from this pane instead of the current one, for example `w1:p1F`. |
+| `--direction <dir>` | `herdr-tab` | Split direction: `right` (default), `down`, `left`, or `up`. |
 
 ## Related tools
 
