@@ -13,7 +13,7 @@ description: Delegate the current ask to a one-shot subagent to protect the pare
 **Do NOT use when:**
 - The task requires real-time iteration with the user, or when the parent session must act on each step before the next can proceed → use `/dev` instead.
 - The user wants to drive an interactive step-by-step session in a new pane → use `/dev-tab` instead.
-- The work needs main-session-only tools (MCP calls) or per-step user approvals, as `pa-eow` does: a subagent cannot make those calls, so run it in this session and dispatch only its independent review or research parts as plain Agent calls.
+- The work needs an MCP server a subagent cannot reach (Snowflake and Mixpanel calls ran only in the main session; claude-artifacts works from a `general-purpose` subagent) or per-step user approvals, as `pa-eow` does: run it in this session and dispatch only its independent review or research parts as plain Agent calls.
 
 ---
 
@@ -57,6 +57,8 @@ Draft the 4-part prompt (per SHARED.md §2 — the Model part is the Agent `mode
    Brief-writing tactics:
    - To fix every occurrence of something, name the pattern ("every measurement count"), not a list of lines; a line list left three occurrences unfixed.
    - To scope a fix to a leak or a removal, have the subagent grep the variable across the whole call chain; a ticket that names one site can miss a second.
+   - To remove or rename a hook, script, or file, have the subagent grep its side outputs (marker files, counters, env vars) across every repo and config directory that installs or reads it, not just its name; a consumer in another repo read a removed hook's marker.
+   - When the target is prose or a claim about a skill, say that skill and prompt files count as evidence; a subagent that searched only code dropped a true claim as unverifiable.
    - Verify the shape of the target (for example a project's issue count) before writing a per-item brief.
    - Name any test that greps skill prose for literals as in scope when a rename changes that wording; otherwise updating it reads as test tampering.
    - Never tell the subagent to work around a hook (for example trash and rewrite a file to avoid the Write-on-existing guard); the auto-mode classifier denies it. Write the result to a new path instead.
